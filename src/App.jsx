@@ -19,7 +19,16 @@ export default function App() {
   async function fetchMedia(e) {
     e.preventDefault();
     setError("");
-    setPost(null);
+    const base = API_URL.replace(/\/$/, "");
+
+setPost({
+  ...data,
+  media: data.media.map((item) => ({
+    ...item,
+    preview_url: base + item.preview_url,
+    download_url: base + item.download_url
+  }))
+});
 
     if (!/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(url.trim())) {
       setError("Please enter a valid X or Twitter post URL.");
